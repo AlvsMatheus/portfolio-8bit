@@ -67,7 +67,7 @@ const Card = ({
             <div className="relative z-10 flex flex-col h-full w-full p-4">
               <div className="flex w-full h-[50%]">
                 <div>
-                  <h1 className={`${is8Bit ? "font-retro" : "font-fair"} text-white p-2 bg-black/40 rounded-2xl underline`}>
+                  <h1 className="text-white p-2 bg-black/40 rounded-2xl underline">
                     {name}
                   </h1>
                 </div>
@@ -89,11 +89,11 @@ const Card = ({
         >
           <div className="gradient-content flex flex-col justify-between h-full w-full">
             {isHovered && (
-              <div>
-                <div className="flex flex-col justify-center p-3 w-full h-auto">
-                  <div className="text-center pb-2">
+              <div className="flex min-h-0 flex-1 flex-col">
+                <div className="flex min-h-0 flex-1 flex-col p-3">
+                  <div className="shrink-0 text-center pb-2">
                     <h1
-                      className={`text-2xl ${is8Bit ? "font-retro text-purple" : "font-fair text-pink-700 uppercase"}`}
+                      className={`text-2xl ${is8Bit ? "text-purple" : "text-pink-700 uppercase"}`}
                     >
                       {t("projectcard.about")}
                     </h1>
@@ -101,15 +101,13 @@ const Card = ({
                       className={`h-[2px] w-full mt-1 ${is8Bit ? "bg-[linear-gradient(to_right,_transparent,_purple,_magenta,_magenta,_purple,_transparent)]" : "bg-[linear-gradient(to_right,_transparent,_indigo,_purple,_purple,_indigo,_transparent)]"}   `}
                     />
                   </div>
-                  <div className="flex w-full h-auto">
-                    <p className="text-md mt-5 text-gray-400 text-center leading-normal">
-                      {descriptionKey}
-                    </p>
-                  </div>
+                  <p className={`mt-5 min-h-0 overflow-y-auto overscroll-contain text-gray-400 text-center leading-relaxed ${is8Bit ? "text-xs" : "text-base"}`}>
+                    {descriptionKey}
+                  </p>
                 </div>
 
                 {/* Button */}
-                <div className="flex justify-center items-center mb-4 relative z-20">
+                <div className="flex shrink-0 justify-center items-center mb-4 relative z-20">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -122,7 +120,7 @@ const Card = ({
                 </div>
 
                 {is8Bit && (
-                  <div className="flex justify-center items-center w-full h-auto mb-2">
+                  <div className="flex shrink-0 justify-center items-center w-full h-auto mb-2">
                     <InfiniteRow />
                   </div>
                 )}

@@ -1,23 +1,49 @@
 import i18n from "i18next"
 import { initReactI18next } from "react-i18next"
 
+i18n.on("languageChanged", (language) => {
+    if (typeof document !== "undefined") {
+        document.documentElement.lang = language
+    }
+})
+
 i18n.use(initReactI18next).init({
     resources: {
         en: {
             translation: {
                 navbar: {
+                    navigation: "Main navigation",
                     home: "Home",
                     projects: "Projects",
                     skills: "Skills",
-                    about: "about",
+                    about: "About",
                     contact: "Contact",
-                    footer: "Thanks"
+                    footer: "Thanks",
+                    retroFooter: "Footer"
                 },
                 header: {
                     title: "Hi, I'm Matheus",
                     button: "View Projects",
                     toggle: "Retro Theme",
-                    
+                    mainTheme: "Main Theme",
+                    language: "Language",
+                },
+                retro: {
+                    hero: {
+                        intro: "<accent>I'm</accent> <accent>M</accent>a<accent>th</accent>eu<accent>s</accent>",
+                        developer: "<accent>I'm</accent> a <accent>D</accent>eve<accent>l</accent>ope<accent>r</accent>",
+                        portfolio: "<accent>It</accent>'s my <accent>P</accent>ortfo<accent>l</accent>i<accent>o</accent>",
+                        welcome: "en<accent>j</accent>oy <accent>y</accent>our<accent>s</accent>e<accent>l</accent>f!"
+                    },
+                    start: "Start",
+                    startHover: "Click Here",
+                    backHome: "Back Again?",
+                    backHomeHover: "Let's Go!",
+                    titles: {
+                        projects: "<accent>Pr</accent>o<accent>j</accent>ec<accent>t</accent>s",
+                        skills: "<accent>S</accent>k<accent>i</accent>ll<accent>s</accent>",
+                        contact: "<accent>C</accent>on<accent>t</accent>a<accent>ct</accent> <accent>M</accent>e"
+                    }
                 },
                 professionalword: {
                     hi: "Hi",
@@ -42,25 +68,66 @@ i18n.use(initReactI18next).init({
                 contactform: {
                     title: "Let's get in touch!",
                     name: "Name",
+                    email: "Email",
                     message: "Message",
+                    error: "Your message could not be sent. Please try again.",
                     emailplaceholder: "example@gmail.com",
                     messageplaceholder: "Type your message here..."
                 },
                 contactbutton: {
                     send: "Send Message",
-                    sending: "Sending..."
+                    sending: "Sending...",
+                    sent: "Message Sent!"
                 },
                 arrows: {
                     next: "Next",
                     back: "Back"
                 },
                 about: {
-                    position: "Full Stack Web Developer",
-                    text:
-                        "Software Developer with <strong>hands-on experience</strong> building modern, responsive, and user-focused web applications. Strong experience with <strong>React, Next.js, TypeScript, and Node.js</strong>, delivering complete solutions from front-end to back-end. Proven experience delivering <strong>freelance and personal projects</strong>, with a strong focus on quality, performance, and real-world results. Analytical mindset, <strong>continuous learner</strong>, and highly adaptable to new technologies.",
-                    journey: "Journey"
+                    position: "Full Stack Developer",
+                    text: "I build responsive web apps and online stores with React, integrate APIs and databases, and debug and maintain existing storefronts.",
+                    education: "Technical Diploma in Information Technology at IFPB (in progress)",
+                    journey: "Journey",
+                    experience: {
+                        title: "Professional experience",
+                        avanti: {
+                            name: "Avanti Digital Commerce",
+                            role: "Web Developer Intern",
+                            period: "Aug 2026 – Present",
+                            description: "I build reusable React and TypeScript components for product pages, carts, navigation, and search with VTEX IO and FastStore. I implemented a redirect for a legacy storefront route and contribute to B2B implementations and development estimates."
+                        },
+                        freelance: {
+                            name: "Freelance Web Developer",
+                            role: "Self-employed",
+                            period: "Jun 2025 – May 2026",
+                            description: "I delivered three client projects, building responsive sites and custom interfaces with multilingual support, SVG animations, and external API integrations."
+                        }
+                    }
                 },
                 skills: {
+                    inPractice: "Skills in practice",
+                    areas: {
+                        commerce: {
+                            title: "E-commerce",
+                            example: "At Avanti, I build components for product pages, carts, navigation, and search and contribute to B2B implementations."
+                        },
+                        frontend: {
+                            title: "Frontend",
+                            example: "I built Patrick’s multilingual portfolio with next-intl and custom SVG animations in GSAP."
+                        },
+                        backend: {
+                            title: "Backend and APIs",
+                            example: "I implemented product and raw material CRUD in the Autoflex inventory system with Node.js and Express."
+                        },
+                        data: {
+                            title: "Databases",
+                            example: "I used MongoDB for inventory records in Autoflex and Firestore for the product catalog in LaClothes."
+                        },
+                        tools: {
+                            title: "Tools",
+                            example: "I use Git for version control and code review workflows at Avanti."
+                        }
+                    },
                     howilearn: "How did I learn this technology?",
                     tailwind: {
                         description: "I learned Tailwind CSS through the JavaScript Mastery course on YouTube. Since then, I’ve been applying those skills to develop responsive websites, focusing on embracing modern standards and accelerating my styling workflow."
@@ -96,41 +163,44 @@ i18n.use(initReactI18next).init({
 
                     }
 
-                },
-                hardskills: {
-                    skills: {
-                        react: "React/Next",
-                        tailwind: "Tailwind CSS",
-                        typescript: "Typescript",
-                        node: "Node.js",
-                        mysql: "My SQL",
-                    }
-                },
-                softskills: {
-                    skills: {
-                        teamwork: "Teamwork",
-                        curiosity: "Curiosity",
-                        adaptability: "Adaptability",
-                        communication: "Communication",
-                        english: "English",
-                    }
                 }
             }
         },
         pt: {
             translation: {
                 navbar: {
+                    navigation: "Navegação principal",
                     home: "Início",
                     projects: "Projetos",
-                    skills: "habilidades",
-                    about: "sobre",
-                    contact: "contato",
-                    footer: "obrigado"
+                    skills: "Habilidades",
+                    about: "Sobre",
+                    contact: "Contato",
+                    footer: "Obrigado",
+                    retroFooter: "Rodapé"
                 },
                 header: {
                     title: "Olá, eu sou o Matheus",
                     button: "Ver Projetos",
                     toggle: "Tema Retrô",
+                    mainTheme: "Tema Principal",
+                    language: "Idioma",
+                },
+                retro: {
+                    hero: {
+                        intro: "<accent>Sou</accent> <accent>M</accent>a<accent>th</accent>eu<accent>s</accent>",
+                        developer: "<accent>Sou</accent> <accent>D</accent>esen<accent>v</accent>olve<accent>d</accent>or",
+                        portfolio: "Meu <accent>P</accent>ort<accent>f</accent>ó<accent>l</accent>io",
+                        welcome: "<accent>D</accent>ivirta-<accent>s</accent>e!"
+                    },
+                    start: "Iniciar",
+                    startHover: "Clique Aqui",
+                    backHome: "De Volta?",
+                    backHomeHover: "Vamos Lá!",
+                    titles: {
+                        projects: "<accent>Pr</accent>o<accent>j</accent>e<accent>t</accent>os",
+                        skills: "<accent>H</accent>ab<accent>i</accent>li<accent>d</accent>ade<accent>s</accent>",
+                        contact: "<accent>F</accent>ale <accent>c</accent>omi<accent>g</accent>o"
+                    }
                 },
                 professionalword: {
                     hi: "Olá",
@@ -155,13 +225,16 @@ i18n.use(initReactI18next).init({
                 contactform: {
                     title: "Vamos conversar!",
                     name: "Nome",
+                    email: "E-mail",
                     message: "Mensagem",
+                    error: "Não foi possível enviar a mensagem. Tente novamente.",
                     emailplaceholder: "exemplo@gmail.com",
                     messageplaceholder: "Escreva sua mensagem aqui..."
                 },
                 contactbutton: {
                     send: "Enviar Mensagem",
-                    sending: "Enviando..."
+                    sending: "Enviando...",
+                    sent: "Mensagem Enviada!"
                 },
                 arrows: {
                     next: "Avançar",
@@ -169,11 +242,49 @@ i18n.use(initReactI18next).init({
                 },
                 about: {
                     position: "Desenvolvedor Full Stack",
-                    text:
-                        "Desenvolvedor de Software com <strong>experiência prática</strong> na criação de aplicações web modernas, responsivas e orientadas ao usuário. Atuação sólida com <strong>React, Next.js, TypeScript e Node.js</strong>, desenvolvendo soluções completas do front-end ao back-end. Experiência comprovada na entrega de <strong>projetos freelance e pessoais</strong>, com foco em qualidade, performance e resultados reais. Perfil analítico, <strong>aprendizado contínuo</strong> e forte capacidade de adaptação a novas tecnologias.",
-                    journey: "Jornada"
+                    text: "Desenvolvo aplicações web responsivas e lojas virtuais com React, integro APIs e bancos de dados e atuo na depuração e manutenção de lojas existentes.",
+                    education: "Curso Técnico em Informática no IFPB (em andamento)",
+                    journey: "Jornada",
+                    experience: {
+                        title: "Experiência profissional",
+                        avanti: {
+                            name: "Avanti Digital Commerce",
+                            role: "Estagiário de Desenvolvimento Web",
+                            period: "Ago 2026 – Atual",
+                            description: "Desenvolvo componentes reutilizáveis em React e TypeScript para páginas de produto, carrinhos, navegação e busca com VTEX IO e FastStore. Implementei um redirecionamento para uma rota legada da loja e contribuo com implantações B2B e estimativas de desenvolvimento."
+                        },
+                        freelance: {
+                            name: "Desenvolvedor Web Freelancer",
+                            role: "Autônomo",
+                            period: "Jun 2025 – Mai 2026",
+                            description: "Entreguei três projetos para clientes, criando sites responsivos e interfaces personalizadas com suporte a múltiplos idiomas, animações SVG e integrações com APIs externas."
+                        }
+                    }
                 },
                 skills: {
+                    inPractice: "Competências na prática",
+                    areas: {
+                        commerce: {
+                            title: "E-commerce",
+                            example: "Na Avanti, desenvolvo componentes para páginas de produto, carrinho, navegação e busca e contribuo com implantações B2B."
+                        },
+                        frontend: {
+                            title: "Frontend",
+                            example: "Desenvolvi o portfólio do Patrick com suporte a idiomas via next-intl e animações SVG personalizadas com GSAP."
+                        },
+                        backend: {
+                            title: "Backend e APIs",
+                            example: "Implementei o CRUD de produtos e matérias-primas no sistema de estoque Autoflex com Node.js e Express."
+                        },
+                        data: {
+                            title: "Bancos de dados",
+                            example: "Usei MongoDB para os registros de estoque no Autoflex e Firestore para o catálogo de produtos da LaClothes."
+                        },
+                        tools: {
+                            title: "Ferramentas",
+                            example: "Uso Git para versionamento e em fluxos de revisão de código na Avanti."
+                        }
+                    },
                     howilearn: "Como eu aprendi essa tecnologia?",
                     tailwind: {
                         description:
@@ -223,24 +334,6 @@ i18n.use(initReactI18next).init({
                         }
 
 
-                },
-                hardskills: {
-                    skills: {
-                        react: "React/Next",
-                        tailwind: "Tailwind CSS",
-                        typescript: "Typescript",
-                        node: "Node.js",
-                        mysql: "My SQL",
-                    }
-                },
-                softskills: {
-                    skills: {
-                        teamwork: "Trabalho-em-equipe",
-                        curiosity: "Curiosidade",
-                        adaptability: "Adaptabilidade",
-                        communication: "Comunicação",
-                        english: "Inglês",
-                    }
                 }
             }
         },
@@ -251,4 +344,4 @@ i18n.use(initReactI18next).init({
     interpolation: {
     escapeValue: false
   }
-}) 
+})

@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useRef } from "react";
 
 const ScrollContext = createContext(null);
 
@@ -12,8 +12,9 @@ export function ScrollProvider({ children }) {
 
   const scrollTo = (ref) => {
     if (ref?.current) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       ref.current.scrollIntoView({
-        behavior: "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
         block: "nearest",
         inline: "start",
       });

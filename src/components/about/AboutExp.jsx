@@ -1,31 +1,27 @@
-import { useTheme } from "../../contexts/ThemeContext.jsx";
-import { useTranslation, Trans } from "react-i18next";
+import { useTranslation } from "react-i18next";
+
+const experience = ["avanti", "freelance"];
 
 const AboutExp = () => {
-  const { is8Bit } = useTheme();
   const { t } = useTranslation();
 
-  const expColor = is8Bit
-    ? "from-[#F9B700] to-[#FFEB50] underline"
-    : "from-indigo-600 to-pink-600 font-fair text-2xl uppercase";
-
   return (
-    <div className="flex flex-col gap-10 lg:gap-10 bg-indigo-950/10 border-2 border-indigo-950 shadow-lg shadow-indigo-900/10 rounded-3xl w-full h-[86%] p-10 lg:px-6 lg:py-10">
-        <div className="flex flex-col gap-15 text-white">
-          <h1 className={`${is8Bit ? 'font-retro text-red-300' : 'font-fair text-indigo-500'} text-3xl text-center  uppercase`}>
-            {t("about.journey")}
-          </h1>
-          <p className="font-sans text-[15px] md:text-[7px] lg:text-[18px] text-center">
-            <Trans
-              i18nKey="about.text"
-              components={{
-              strong: <strong className="text-indigo-600 font-semibold" />
-              }}
-            />
-          </p>
-        </div>
-      
-    </div>
+    <section data-page-reveal="1" className="about-panel min-w-0 p-4 sm:p-5" aria-labelledby="about-experience">
+      <h2 id="about-experience" className="about-heading mb-4">
+        {t("about.experience.title")}
+      </h2>
+      <ol className="space-y-4">
+        {experience.map((job) => (
+          <li key={job} className="about-job relative border-l border-violet-400/30 pl-4">
+            <h3 className="about-job-title">{t(`about.experience.${job}.name`)}</h3>
+            <p className="about-detail mt-1.5">
+              {t(`about.experience.${job}.role`)} · {t(`about.experience.${job}.period`)}
+            </p>
+            <p className="about-copy mt-2">{t(`about.experience.${job}.description`)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 };
 

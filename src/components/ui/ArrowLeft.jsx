@@ -40,7 +40,7 @@ const ArrowLeft = ({ refBack, img }) => {
         className="relative flex cursor-pointer md:w-10 lg:w-40 "
       >
         <div className="anim-arrow-left bg-black rounded-full p-2">
-          <img src={img} className="lg:w-[40px] wobble" alt="arrow" />
+          <img src={img} className="lg:w-[40px] wobble" alt="" />
         </div>
 
         <div
@@ -50,7 +50,7 @@ const ArrowLeft = ({ refBack, img }) => {
             transform: "translateY(-50%) translateX(-10px)",
             pointerEvents: "none",
           }}
-          className={`absolute left-14 top-1/2 text-white px-2 py-1 rounded-md shadow-md whitespace-nowrap md:text-[12px] ${!is8Bit && "font-fair md:text-[20px]"}`}
+          className={`absolute left-14 top-1/2 text-white px-2 py-1 rounded-md shadow-md whitespace-nowrap md:text-[12px] ${!is8Bit && "md:text-[20px]"}`}
         >
           {t("arrows.back")}
         </div>

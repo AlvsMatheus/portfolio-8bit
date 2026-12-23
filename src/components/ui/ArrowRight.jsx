@@ -44,7 +44,7 @@ const ArrowRight = ({refNext,img}) => {
           <div
             ref={tooltipRef}
             style={{ opacity: 0, transform: "translateY(-50%) translateX(-10px)", pointerEvents: "none" }}
-            className={`absolute right-14 top-1/2 text-white px-2 py-1 rounded-md shadow-md whitespace-nowrap md:text-[12px] ${!is8Bit && "font-fair md:text-[20px]"}`}
+            className={`absolute right-14 top-1/2 text-white px-2 py-1 rounded-md shadow-md whitespace-nowrap md:text-[12px] ${!is8Bit && "md:text-[20px]"}`}
           >
             {t("arrows.next")}
           </div>
@@ -52,7 +52,7 @@ const ArrowRight = ({refNext,img}) => {
             <img
               src={img}
               className="lg:w-[40px] wobble"
-              alt="arrow"
+              alt=""
             />
           </div>
         </button>

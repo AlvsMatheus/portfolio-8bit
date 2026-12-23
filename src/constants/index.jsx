@@ -62,104 +62,19 @@ const arrows = {
 };
 
 const words = [
-  {
-    text: (
-      <>
-        <span className="text-purple-500">I'm</span>{" "}
-        <span className="text-purple-500">M</span>a
-        <span className="text-purple-500">th</span>eu
-        <span className="text-purple-500">s</span>
-      </>
-    ),
-    imgPath: UserIcon,
-  },
-  {
-    text: (
-      <>
-        <span className="text-purple-500">I'm </span>a{" "}
-        <span className="text-purple-500">D</span>eve
-        <span className="text-purple-500">l</span>ope
-        <span className="text-purple-500">r</span>
-      </>
-    ),
-    imgPath: Glasses,
-  },
-  {
-    text: (
-      <>
-        <span className="text-purple-500">It</span>'s my{" "}
-        <span className="text-purple-500">P</span>ortfo
-        <span className="text-purple-500">l</span>i
-        <span className="text-purple-500">o</span>
-      </>
-    ),
-    imgPath: FileIcon,
-  },
-  {
-    text: (
-      <>
-        en<span className="text-purple-500">j</span>oy{" "}
-        <span className="text-purple-500">y</span>our
-        <span className="text-purple-500">s</span>e
-        <span className="text-purple-500">l</span>f!
-      </>
-    ),
-    imgPath: LaughIcon,
-  },
-  {
-    text: (
-      <>
-        <span className="text-purple-500">I'm</span>{" "}
-        <span className="text-purple-500">M</span>a
-        <span className="text-purple-500">th</span>eu
-        <span className="text-purple-500">s</span>
-      </>
-    ),
-    imgPath: UserIcon,
-  },
-  {
-    text: (
-      <>
-        <span className="text-purple-500">I'm </span>a{" "}
-        <span className="text-purple-500">D</span>eve
-        <span className="text-purple-500">l</span>ope
-        <span className="text-purple-500">r</span>
-      </>
-    ),
-    imgPath: Glasses,
-  },
-  {
-    text: (
-      <>
-        <span className="text-purple-500">It</span>'s my{" "}
-        <span className="text-purple-500">P</span>ortfo
-        <span className="text-purple-500">l</span>i
-        <span className="text-purple-500">o</span>
-      </>
-    ),
-    imgPath: FileIcon,
-  },
-  {
-    text: (
-      <>
-        en<span className="text-purple-500">j</span>oy{" "}
-        <span className="text-purple-500">y</span>our
-        <span className="text-purple-500">s</span>e
-        <span className="text-purple-500">l</span>f!
-      </>
-    ),
-    imgPath: LaughIcon,
-  },
+  { textKey: "retro.hero.intro", imgPath: UserIcon },
+  { textKey: "retro.hero.developer", imgPath: Glasses },
+  { textKey: "retro.hero.portfolio", imgPath: FileIcon },
+  { textKey: "retro.hero.welcome", imgPath: LaughIcon },
 ];
 
 const skills = [
-  { imgPath: pacmanImg, logo: "Pacman", descriptionKey: "Pacman" },
-  { imgPath: tailwind, logo: "Tailwind", descriptionKey: "skills.tailwind.description" },
-  { imgPath: react, logo: "React", descriptionKey: "skills.react.description" },
-  { imgPath: gsap, logo: "Gsap", descriptionKey: "skills.gsap.description" },
-  { imgPath: html, logo: "Html", descriptionKey: "skills.html.description" },
-  { imgPath: js, logo: "JavaScript", descriptionKey: "skills.javascript.description" },
-  { imgPath: bootstrap, logo: "Bootstrap", descriptionKey: "skills.bootstrap.description" },
+  { imgPath: react, name: "React", descriptionKey: "skills.react.description" },
+  { imgPath: tailwind, name: "Tailwind CSS", descriptionKey: "skills.tailwind.description" },
+  { imgPath: js, name: "JavaScript", descriptionKey: "skills.javascript.description" },
+  { imgPath: gsap, name: "GSAP", descriptionKey: "skills.gsap.description" },
+  { imgPath: html, name: "HTML", descriptionKey: "skills.html.description" },
+  { imgPath: bootstrap, name: "Bootstrap", descriptionKey: "skills.bootstrap.description" },
 ];
 
 const TECH_COLORS = {
@@ -331,22 +246,6 @@ const aboutImgs = {
   me8bit,
 };
 
-const hardSkills = [
-  { labelKey: "hardskills.skills.react", percentage: 100 },
-  { labelKey: "hardskills.skills.tailwind", percentage: 100 },
-  { labelKey: "hardskills.skills.typescript", percentage: 70 },
-  { labelKey: "hardskills.skills.node", percentage: 60 },
-  { labelKey: "hardskills.skills.mysql", percentage: 60 },
-];
-
-const softSkills = [
-  { labelKey: "softskills.skills.teamwork", percentage: 100 },
-  { labelKey: "softskills.skills.curiosity", percentage: 100 },
-  { labelKey: "softskills.skills.adaptability", percentage: 100 },
-  { labelKey: "softskills.skills.communication", percentage: 90 },
-  { labelKey: "softskills.skills.english", percentage: 80 },
-];
-
 export {
   alves,
   star,
@@ -360,8 +259,6 @@ export {
   pacman,
   skills,
   aboutImgs,
-  hardSkills,
-  softSkills,
   pcImg,
   github,
   linkedin,

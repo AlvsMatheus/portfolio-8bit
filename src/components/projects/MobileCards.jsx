@@ -11,7 +11,7 @@ const MobileCards = () => {
 
   return (
     <div
-      className={`anim-cards flex overflow-hidden md:flex-row justify-center gap-5 w-[340px] h-[400px] md:w-[300px] md:h-[294px] md:mt-10 ${is8Bit ? "font-retro" : "font-fair uppercase"}`}
+      className={`anim-cards flex overflow-hidden md:flex-row justify-center gap-5 w-[340px] h-[400px] md:w-[300px] md:h-[294px] md:mt-10 ${!is8Bit ? "uppercase" : ""}`}
     >
       <div className="flex flex-col items-center w-full  gap-10 overflow-y-auto px-2">
         {projects.map((project, index) => (

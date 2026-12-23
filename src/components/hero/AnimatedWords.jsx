@@ -1,31 +1,30 @@
+import { Trans, useTranslation } from "react-i18next";
 import { words } from "../../constants/index.jsx";
+
 const AnimatedWords = () => {
+  const { t } = useTranslation();
+
   return (
-    <div className="animatedwords font-retro flex flex-col justify-start md:items-start items-start w-full h-15 md:h-[auto]">
-      <h1 className="text-white">
-        <div className="hero-text">
-          <span className="slide">
-            <span className="wrapper max-w-md:text-[15px]">
-              {words.map((word, index) => (
-                <span
-                  key={index}
-                  className="flex items-center md:gap-3 gap-1 pb-2"
-                >
-                  <img
-                    src={word.imgPath}
-                    alt={word.text}
-                    className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
-                  />
-                  <span>{word.text}</span>
-                </span>
-              ))}
+    <div className="retro-hero">
+      <h1 className="retro-hero-title" aria-label={t("header.title")}>
+        <span className="retro-hero-words" aria-hidden="true">
+          {[...words, words[0]].map(({ imgPath, textKey }, index) => (
+            <span key={index} className="retro-hero-line">
+              <img src={imgPath} alt="" />
+              <span>
+                <Trans
+                  t={t}
+                  i18nKey={textKey}
+                  components={{ accent: <span className="text-purple-400" /> }}
+                />
+              </span>
             </span>
-          </span>
-        </div>
+          ))}
+        </span>
       </h1>
-      <div className="hidden lg:block absolute top-20 left-18 w-170 mt-4 h-2 bg-gradient-to-r from-purple-600 via-purple  " />
-      <div className="hidden md:block lg:hidden absolute top-10 left-18 w-130 mt-4 h-2 bg-gradient-to-r from-purple-600 " />
-      <div className="md:hidden absolute top-6 left-2 w-78 mt-4 h-2 bg-gradient-to-r from-purple-600 " />
+      <div className="retro-hero-bar" aria-hidden="true">
+        <span className="retro-hero-fill" />
+      </div>
     </div>
   );
 };

@@ -7,6 +7,15 @@ import { useTheme } from "../../contexts/ThemeContext";
 
 gsap.registerPlugin(Draggable);
 
+const animateEntrance = (element) => {
+  if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  gsap.fromTo(
+    element,
+    { scale: 0.5, opacity: 0, y: 100 },
+    { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.7)" },
+  );
+};
+
 const InfiniteSkills = () => {
   const { is8Bit } = useTheme();
   const [selectedSkill, setSelectedSkill] = useState(null);
@@ -15,45 +24,58 @@ const InfiniteSkills = () => {
   const cardRef = useRef(null);
   const trackRef = useRef(null);
   const animationRef = useRef(null);
-  const duplicatedSkills = [...skills, ...skills];
 
   useEffect(() => {
     const track = trackRef.current;
-    const totalWidth = track.scrollWidth / 2;
+    const measureLoop = () => track.firstElementChild.offsetWidth;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const setTrackX = gsap.quickSetter(track, "x", "px");
+    const position = { x: 0 };
 
-    const animation = gsap.to(track, {
-      x: -totalWidth,
-      duration: 80, 
+    // Draggable interrupts tweens on the track when a drag starts.
+    const animation = gsap.fromTo(position, { x: 0 }, {
+      x: () => -measureLoop(),
+      duration: 54,
       ease: "none",
       repeat: -1,
+      paused: motionPreference.matches,
+      onUpdate: () => setTrackX(position.x),
     });
 
     animationRef.current = animation;
 
-    Draggable.create(track, {
+    const [drag] = Draggable.create(track, {
       type: "x",
-      inertia: true,
+      dragClickables: true,
 
       onPress() {
         animation.pause();
       },
 
       onRelease() {
-        animation.resume();
+        const width = measureLoop();
+        const offset = gsap.utils.wrap(-width, 0, this.x);
+        animation.progress(-offset / width);
+        if (!motionPreference.matches) animation.resume();
       },
 
       onDrag() {
-        if (this.x <= -totalWidth) {
-          this.x += totalWidth;
-        }
-
-        if (this.x >= 0) {
-          this.x -= totalWidth;
-        }
-
-        gsap.set(track, { x: this.x });
+        setTrackX(gsap.utils.wrap(-measureLoop(), 0, this.x));
       },
     });
+
+    const observer = new ResizeObserver(() => {
+      const progress = animation.progress();
+      animation.invalidate().progress(progress);
+    });
+    observer.observe(track);
+
+    return () => {
+      observer.disconnect();
+      drag.kill();
+      animation.kill();
+      gsap.set(track, { clearProps: "transform" });
+    };
   }, []);
 
   const handleCardClick = (skill) => {
@@ -65,177 +87,89 @@ const InfiniteSkills = () => {
   const toggleFlip = () => {
     const nextState = !isFlipped;
     setIsFlipped(nextState);
-    animateFlip(cardRef.current, nextState);
-  };
-
-  const animateFlip = (element, isFlipped) => {
-    gsap.to(element, {
-      rotationY: isFlipped ? 180 : 0,
-      duration: 0.8,
+    gsap.to(cardRef.current, {
+      rotationY: nextState ? 180 : 0,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.8,
       ease: "power2.inOut",
     });
   };
 
-  const animateEntrance = (element) => {
-    if (!element) return;
-    gsap.fromTo(
-      element,
-      { scale: 0.5, opacity: 0, y: 100 },
-      { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.7)" },
-    );
-  };
-
   const closeModule = () => {
     setSelectedSkill(null);
-    animationRef.current?.resume(); 
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      animationRef.current?.resume();
+    }
   };
 
-  const handleEnter = (e) => {
-  const card = e.currentTarget;
-  gsap.to(card.querySelector(".skill-glow"), {
-    opacity: 1,
-    scale: 1.25,
-    duration: 0.6,
-    ease: "power2.out",
-  });
-  gsap.to(card.querySelector(".skill-icon"), {
-    y: -6,
-    scale: 1.08,
-    duration: 0.45,
-    ease: "power2.out",
-  });
-  gsap.to(card.querySelector(".skill-name"), {
-    opacity: 1,
-    y: 0,
-    duration: 0.4,
-    ease: "power2.out",
-  });
-  gsap.to(card, {
-    borderColor: "rgba(129,140,248,0.45)",
-    boxShadow: "0 25px 45px -15px rgba(99,102,241,0.35)",
-    duration: 0.4,
-    ease: "power2.out",
-  });
-};
+  const handleEnter = (event) => {
+    const card = event.currentTarget;
+    gsap.to(card.querySelector(".skill-glow"), { opacity: 1, scale: 1.25, duration: 0.6 });
+    gsap.to(card.querySelector(".skill-icon"), { y: -3, scale: 1.08, duration: 0.45 });
+  };
 
-const handleLeave = (e) => {
-  const card = e.currentTarget;
-  gsap.to(card.querySelector(".skill-glow"), { opacity: 0, scale: 1, duration: 0.5 });
-  gsap.to(card.querySelector(".skill-icon"), { y: 0, scale: 1, duration: 0.4 });
-  gsap.to(card.querySelector(".skill-name"), { opacity: 0, y: 8, duration: 0.4 });
-  gsap.to(card, {
-    rotateX: 0,
-    rotateY: 0,
-    borderColor: "rgba(99,102,241,0.15)",
-    boxShadow: "0 0 0 rgba(0,0,0,0)",
-    duration: 0.5,
-    ease: "power2.out",
-  });
-};
+  const handleLeave = (event) => {
+    const card = event.currentTarget;
+    gsap.to(card.querySelector(".skill-glow"), { opacity: 0, scale: 1, duration: 0.5 });
+    gsap.to(card.querySelector(".skill-icon"), { y: 0, scale: 1, duration: 0.45 });
+    gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5 });
+  };
 
-const handleMove = (e) => {
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left - rect.width / 2;
-  const y = e.clientY - rect.top - rect.height / 2;
-  gsap.to(card, {
-    rotateY: x / 20,
-    rotateX: -y / 20,
-    duration: 0.5,
-    ease: "power2.out",
-  });
-};
+  const handleMove = (event) => {
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    gsap.to(card, {
+      rotateY: (event.clientX - rect.left - rect.width / 2) / 14,
+      rotateX: -(event.clientY - rect.top - rect.height / 2) / 14,
+      transformPerspective: 700,
+      duration: 0.5,
+      overwrite: "auto",
+    });
+  };
 
   return (
-    <div className="relative w-full h-auto mb-2 rounded-md">
-      <div className={`overflow-hidden w-full relative`}>
-        <div
-          ref={trackRef}
-          className="flex gap-10 p-6 w-max cursor-grab active:cursor-grabbing"
-        >
-          {is8Bit && duplicatedSkills.map((skill, index) => (
-            <div
-              key={index}
-              onClick={() => handleCardClick(skill)}
-              className="skill-card group relative cursor-pointer overflow-hidden
-                h-60 w-40 lg:h-70 lg:w-70 flex flex-col justify-center items-center
-                rounded-2xl bg-gradient-to-b from-[#0c0620] to-black
-                border border-indigo-800/40 transition-all duration-300
-                hover:border-cyan-400/50 hover:-translate-y-1"
-            >
-              {/* Textura de circuito sutil */}
-              <div
-                className="absolute inset-0 opacity-[0.07] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(#818cf8 1px, transparent 1px), linear-gradient(90deg, #818cf8 1px, transparent 1px)",
-                  backgroundSize: "16px 16px",
-                }}
-              />
+    <div className="min-w-0">
+      <div data-page-reveal="1" className="relative overflow-hidden rounded-md">
+        <div ref={trackRef} className="flex w-max">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
+              {skills.map((skill) => (
+                <button
+                  key={skill.name}
+                  type="button"
+                  tabIndex={copy === 0 ? 0 : -1}
+                  onClick={() => handleCardClick(skill)}
+                  onMouseEnter={is8Bit ? undefined : handleEnter}
+                  onMouseMove={is8Bit ? undefined : handleMove}
+                  onMouseLeave={is8Bit ? undefined : handleLeave}
+                  className={`skill-card relative flex h-29 w-29 shrink-0 cursor-grab flex-col items-center justify-center gap-3 overflow-hidden border px-2 active:cursor-grabbing sm:h-33 sm:w-36 lg:w-40
+                    focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-cyan-200
+                    ${is8Bit
+                      ? "rounded-sm border-blue-400/30 bg-linear-to-b from-[#0e1b37] to-[#080e1e] text-cyan-100 hover:border-cyan-300/70"
+                      : "rounded-xl border-indigo-400/25 bg-[#151630] text-indigo-100"}`}
+                >
+                  {is8Bit ? (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(#819cf8_1px,transparent_1px),linear-gradient(90deg,#819cf8_1px,transparent_1px)] bg-size-[12px_12px] opacity-[0.07]"
+                      />
+                      <span aria-hidden="true" className="scanline pointer-events-none absolute left-0 h-8 w-full bg-linear-to-b from-cyan-400/20 to-transparent motion-reduce:hidden" />
+                    </>
+                  ) : (
+                    <span className="skill-glow pointer-events-none absolute size-24 rounded-full bg-indigo-400/40 opacity-0 blur-3xl" />
+                  )}
 
-              {/* Scanline que passa no hover */}
-              <div className="scanline absolute left-0 w-full h-8 bg-gradient-to-b from-cyan-400/20 to-transparent pointer-events-none" />
-
-              {/* Cantos tipo HUD */}
-              {["top-2 left-2 border-t-2 border-l-2", "top-2 right-2 border-t-2 border-r-2",
-                "bottom-2 left-2 border-b-2 border-l-2", "bottom-2 right-2 border-b-2 border-r-2"
-              ].map((pos, i) => (
-                <span
-                  key={i}
-                  className={`absolute w-4 h-4 border-cyan-400 opacity-0 
-                    group-hover:opacity-100 transition-opacity duration-300 ${pos}`}
-                  style={{ transitionDelay: `${i * 60}ms` }}
-                />
+                  <img
+                    src={skill.imgPath}
+                    alt=""
+                    draggable={false}
+                    className="skill-icon pointer-events-none relative z-10 size-12 object-contain sm:size-14"
+                  />
+                  <span className={`pointer-events-none relative z-10 text-center ${is8Bit ? "text-[9px] leading-relaxed" : "text-sm"}`}>
+                    {skill.name}
+                  </span>
+                </button>
               ))}
-
-              {/* Ícone */}
-              <img
-                src={skill.imgPath}
-                alt={skill.name}
-                className="w-1/2 relative z-10 transition-all duration-300
-                  group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.6)]"
-              />
-
-              {/* Nome — sobe no hover */}
-              <span
-                className="absolute bottom-4 text-[10px] lg:text-xs font-mono uppercase
-                  tracking-widest text-cyan-300 opacity-0 translate-y-3
-                  group-hover:opacity-100 group-hover:translate-y-0
-                  transition-all duration-300 z-10"
-              >
-                {skill.name}
-              </span>
-            </div>
-          ))}
-          {duplicatedSkills.map((skill, index) => (
-            <div
-              key={index}
-              onClick={() => handleCardClick(skill)}
-              onMouseEnter={handleEnter}
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-              style={{ transformStyle: "preserve-3d", transformPerspective: 700 }}
-              className="relative cursor-pointer overflow-hidden
-                h-60 w-40 lg:h-70 lg:w-70 flex flex-col justify-center items-center gap-4
-                rounded-2xl border border-indigo-500/15
-                bg-gradient-to-b from-white/[0.04] to-white/[0.01]
-                backdrop-blur-sm transition-colors"
-            >
-              {/* Glow de cor atrás do ícone */}
-              <div className="skill-glow absolute w-28 h-28 rounded-full bg-indigo-500/40 blur-3xl opacity-0 pointer-events-none" />
-
-              {/* Ícone */}
-              <img
-                src={skill.imgPath}
-                alt={skill.name}
-                className="skill-icon w-1/2 relative z-10 pointer-events-none"
-              />
-
-              {/* Nome, aparece no hover */}
-              <span className="skill-name relative z-10 text-xs lg:text-sm font-medium
-                tracking-wide text-indigo-200 opacity-0 translate-y-2 pointer-events-none">
-                {skill.name}
-              </span>
             </div>
           ))}
         </div>
@@ -244,14 +178,14 @@ const handleMove = (e) => {
       {/*FOCUSED SECTION */}
 
       {selectedSkill && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
+          <div className="skills-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
 
             {is8Bit ? (
               <>
                 {/* 8-BIT */}
                 <button
                   onClick={closeModule}
-                  className="absolute top-10 right-10 text-cyan-300 font-mono text-2xl
+                  className="absolute top-10 right-10 text-cyan-300 text-2xl
                     border border-cyan-400/40 w-10 h-10 flex items-center justify-center
                     rounded-lg hover:bg-cyan-400/10 transition-colors"
                 >
@@ -291,10 +225,10 @@ const handleMove = (e) => {
 
                       <img src={selectedSkill.imgPath} alt={selectedSkill.name} className="w-1/3 relative z-10
                         drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]" />
-                      <h3 className="text-cyan-300 text-xl font-mono uppercase tracking-widest mt-4 relative z-10">
+                      <h3 className="text-cyan-300 text-center text-base uppercase tracking-widest mt-4 relative z-10">
                         {selectedSkill.name}
                       </h3>
-                      <p className="text-indigo-300/80 mt-4 text-center text-sm font-mono relative z-10">
+                      <p className="text-indigo-300/80 mt-4 text-center text-xs leading-relaxed relative z-10">
                         {t("skills.howilearn")}
                       </p>
                     </div>
@@ -313,10 +247,10 @@ const handleMove = (e) => {
                           backgroundSize: "16px 16px",
                         }}
                       />
-                      <h3 className="text-cyan-300 font-mono uppercase tracking-widest text-lg mb-4 relative z-10">
+                      <h3 className="text-cyan-300 uppercase tracking-widest text-sm mb-4 relative z-10">
                         {t("about.journey")}
                       </h3>
-                      <p className="text-indigo-200 text-center text-sm font-mono leading-6 relative z-10">
+                      <p className="text-indigo-200 text-center text-[11px] lg:text-xs leading-relaxed overflow-y-auto relative z-10">
                         {t(selectedSkill.descriptionKey)}
                       </p>
                     </div>

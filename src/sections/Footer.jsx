@@ -41,23 +41,6 @@ const Footer = () => {
     });
   }, []);
 
-  useGSAP(() => {
-    gsap.fromTo(
-      ".animatedwords",
-      {
-        opacity: 0,
-        x: -50,
-      },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "power2.out",
-      },
-    );
-  }, []);
-
   return (
     <section id="footer" className="overflow-hidden">
       {is8Bit ? (
@@ -99,22 +82,22 @@ const Footer = () => {
         </div>
         <div className="flex flex-col justify-evenly md:gap-20 lg:gap-0 h-full md:w-1/2 lg:pt-7 mt-40 md:mt-0">
           <div className="flex justify-center">
-            <div className="flex items-center flex-col">
+            <div data-page-reveal className="flex items-center flex-col">
               {is8Bit ? (
-                <p className="text-3xl uppercase md:text-4xl lg:text-[90px] text-violet-700/90 whitespace-nowrap backdrop-blur-md bg-gray-950/60 p-5 rounded-3xl border-b border-white/20 ">
+                <p className="text-3xl uppercase md:text-4xl lg:text-6xl xl:text-[80px] text-violet-700/90 whitespace-nowrap backdrop-blur-md bg-gray-950/60 p-5 rounded-3xl border-b border-white/20">
                   {t("footer.end")}
                 </p>
               ) : (
-                <p className="font-fair text-3xl md:text-4xl lg:text-[90px] text-pink-600 text-center p-5 rounded-3xl ">
+                <p className="text-3xl md:text-4xl lg:text-[90px] text-pink-600 text-center p-5 rounded-3xl ">
                   {t("footer.thanks")}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex flex-col w-full h-40 gap-10 text-center justify-center text-violet-700/70 lg:whitespace-nowrap backdrop-blur-md bg-gray/70 p-5 border-white/20">
+          <div data-page-reveal="1" className="flex flex-col w-full h-40 gap-10 text-center justify-center text-violet-700/70 backdrop-blur-md bg-gray/70 p-5 border-white/20">
             <div
-              className={`flex flex-col gap-2  ${is8Bit ? "text-sm" : "font-fair text-2xl text-indigo-400 "}`}
+              className={`flex flex-col gap-2  ${is8Bit ? "text-sm" : "text-2xl text-indigo-400 "}`}
             >
               <p>Matheus Alves</p>
               <p>
@@ -127,7 +110,7 @@ const Footer = () => {
                 <img
                   className="w-12 h-12 hover:scale-140 transition-all ease-in-out duration-200"
                   src={github}
-                  alt="github icon"
+                  alt="GitHub"
                 />
               </a>
               <a
@@ -137,7 +120,7 @@ const Footer = () => {
                 <img
                   className="w-12 h-12 hover:scale-140 transition-all ease-in-out duration-200"
                   src={linkedin}
-                  alt="linkedin icon"
+                  alt="LinkedIn"
                 />
               </a>
             </div>
@@ -146,18 +129,17 @@ const Footer = () => {
         <div className="child flex justify-center items-end h-full w-full">
           {/* right side md-lg*/}
 
-          <div className="hidden md:flex md:justify-end ">
+          <div data-page-reveal="2" className="hidden md:flex md:justify-end ">
             {is8Bit ? (
               <Button
                 ref={headerRef}
-                phrase={"Let's Go!"}
-                phrasetwo={"Back journey?"}
-                img={arrows.right}
+                phrase={t("retro.backHomeHover")}
+                phrasetwo={t("retro.backHome")}
               />
             ) : (
               <button
                 onClick={handleClick}
-                className="font-fair px-8 py-3 bg-pink-600 text-white font-extralight font-sans rounded-l-full shadow-xl hover:bg-pink-800 transition"
+                className="px-8 py-3 bg-pink-600 text-white font-extralight rounded-l-full shadow-xl hover:bg-pink-800 transition"
               >
                 {t("footer.button")} 
               </button>
