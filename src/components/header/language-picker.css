@@ -7,7 +7,6 @@
   --language-hover: rgb(244 114 182 / 12%);
   --language-selected: rgb(244 114 182 / 17%);
   --language-radius: 0.875rem;
-  --language-trigger-radius: 999px;
   --language-trigger-height: 2.5rem;
   --language-shadow: 0 14px 30px rgb(0 0 0 / 42%);
   position: relative;
@@ -23,7 +22,7 @@
   align-items: center;
   gap: 0.5rem;
   border: 1px solid var(--language-border);
-  border-radius: var(--language-trigger-radius);
+  border-radius: 999px;
   padding: 0.4rem 0.75rem;
   background: var(--language-trigger);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
@@ -168,7 +167,6 @@
   --language-hover: rgb(176 116 252 / 18%);
   --language-selected: rgb(176 116 252 / 24%);
   --language-radius: 0.2rem;
-  --language-trigger-radius: 0.25rem;
   --language-trigger-height: 2.25rem;
   --language-shadow: 3px 3px 0 #452877, 0 14px 27px rgb(0 0 0 / 45%);
   font-size: 0.625rem;

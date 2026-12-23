@@ -37,7 +37,7 @@ const Contact = () => {
       <div className="h-full overflow-y-auto overscroll-y-contain px-4 py-6 sm:px-8 md:px-16 lg:px-24 lg:pt-22">
         <div className="mx-auto flex min-h-full max-w-4xl flex-col">
           <div className="my-auto">
-            <h1 id="contact-title" className="contact-title mb-5 text-center uppercase">
+            <h1 id="contact-title" className="contact-title section-title-rule mb-5 text-center uppercase">
               {is8Bit ? (
                 <Trans
                   t={t}

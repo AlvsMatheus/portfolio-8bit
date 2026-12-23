@@ -26,6 +26,20 @@ html {
   font-family: "Playfair Display", Georgia, serif;
 }
 
+.section-title-rule::after {
+  content: "";
+  display: block;
+  width: 4.25rem;
+  height: 1px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--section-title-accent), transparent);
+}
+
+[data-theme="8bit"] .section-title-rule::after {
+  height: 2px;
+  background: var(--section-title-accent);
+}
+
 .section-nav {
   position: fixed;
   z-index: 30;

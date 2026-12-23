@@ -29,11 +29,11 @@ const useContactForm = () => {
     }
   };
 
-  return {
-    handleSubmit,
-    sending
-  }
+  const handleChange = () => {
+    if (!pending.current && status !== "idle") setStatus("idle");
+  };
 
-}
+  return { status, sending, handleSubmit, handleChange };
+};
 
-export default useContactForm
+export default useContactForm;

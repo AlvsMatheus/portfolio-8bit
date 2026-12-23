@@ -23,19 +23,11 @@
 }
 
 .contact-title {
+  --section-title-accent: var(--contact-accent);
   color: var(--contact-accent);
   font-size: clamp(1.9rem, 4.4vw, 3.125rem);
   line-height: 1.25;
   letter-spacing: 0.065em;
-}
-
-.contact-title::after {
-  content: "";
-  display: block;
-  width: 4.25rem;
-  height: 1px;
-  margin: 0.75rem auto 0;
-  background: linear-gradient(90deg, transparent, var(--contact-accent), transparent);
 }
 
 .contact-card {
@@ -215,11 +207,6 @@
   color: #f0fdf4;
   font-size: clamp(1rem, 3vw, 1.85rem);
   letter-spacing: 0.035em;
-}
-
-[data-theme="8bit"] .contact-title::after {
-  background: var(--contact-accent);
-  height: 2px;
 }
 
 [data-theme="8bit"] .contact-card {

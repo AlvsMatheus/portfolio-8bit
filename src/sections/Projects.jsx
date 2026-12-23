@@ -52,8 +52,7 @@ const Projects = () => {
                     />
                   </span>
                 }
-                gradient="from-purple-600 via-purple-500"
-                width="w-50 md:w-50 lg:w-100"
+                accent="var(--color-purple)"
               />
             ) : (
               <Title
@@ -62,8 +61,7 @@ const Projects = () => {
                     {t("titles.projects")}
                   </span>
                 }
-                gradient="from-transparent via-pink-700 to-transparent"
-                width="w-50 md:w-50 lg:w-100"
+                accent="var(--color-pink-700)"
               />
             )}
           </div>

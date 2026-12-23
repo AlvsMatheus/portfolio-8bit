@@ -5,17 +5,12 @@ import useContactForm from "../../hooks/useContactForm";
 const ContactForm = () => {
   const { t } = useTranslation();
 
-  const {
-    status,
-    handleSubmit
-  } = useContactForm()
- 
+  const { status, sending, handleSubmit, handleChange } = useContactForm();
+
   return (
     <form
       onSubmit={handleSubmit}
-      onChange={() => {
-        if (!pending.current && status !== "idle") setStatus("idle");
-      }}
+      onChange={handleChange}
       className="contact-form"
       aria-labelledby="contact-form-title"
     >
